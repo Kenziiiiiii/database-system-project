@@ -1,0 +1,132 @@
+!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignUp</title>
+    <link rel="stylesheet" href="signup_customer_style.css" />
+  </head>
+  <body>
+    <div class="hotel-logo">
+      <img src="/photos/Black and Gold Elegant Hotel Logo.jpg" alt="logo" />
+    </div>
+    <form action="signup.php" method="POST">
+      <div class="signup-container">
+        <h1>Sign <span>Up</span></h1>
+        <div class="lable">
+          <label for="name">Name: </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Name.."
+            required
+          />
+        </div>
+        <div class="lable">
+          <label for="email">User Name: </label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="UserName.."
+            required
+          />
+        </div>
+        <div class="lable">
+          <label for="role">Role: </label>
+          <input
+            type="text"
+            id="text"
+            name="role"
+            placeholder="Role.."
+            required
+          />
+        </div>
+        <div class="lable">
+          <label for="password">Password: </label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Password.."
+            required
+          />
+        </div>
+        <a href="login.html">
+          <button type="submit">Sign up</button>
+        </a>
+        <div class="login-link">
+          Already have an account? <a href="login.html">Login</a>
+        </div>
+      </div>
+    </form>
+
+    <script>
+      const signUpBtn = document.querySelector("button[type='submit']");
+
+      signUpBtn.addEventListener("click", function (event) {
+        const name = document.getElementById("name").value.trim();
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        // Check for empty fields
+        if (!name) {
+          alert("Name field cannot be empty.");
+          return;
+        }
+
+        if (!username) {
+          alert("username field cannot be empty.");
+          return;
+        }
+
+        if (!password) {
+          alert("Password field cannot be empty.");
+          return;
+        }
+
+        // Validate password requirements
+        const isLongEnough = password.length >= 8;
+        const hasLowercase = /[a-z]/.test(password);
+        const hasUppercase = /[A-Z]/.test(password);
+        const hasSpecialChar = /[^A-Za-z0-9]/.test(password);
+        if (
+          !isLongEnough ||
+          !hasLowercase ||
+          !hasUppercase ||
+          !hasSpecialChar
+        ) {
+          let message = "Password must meet the following requirements:\n";
+
+          if (!isLongEnough) message += "- At least 8 characters long\n";
+          if (!hasLowercase) message += "- At least one lowercase letter\n";
+          if (!hasUppercase) message += "- At least one uppercase letter\n";
+          if (!hasSpecialChar)
+            message += "- At least one special character (e.g., !@#$%^&*)\n";
+
+          alert(message);
+          return;
+        }
+
+        alert("Signup successful!");
+        window.location.href = "login.html";
+      });
+
+      // Toggle password visibility
+      const toggleBtn = document.getElementById("togglePassword");
+      const passwordInput = document.getElementById("password");
+
+      toggleBtn.addEventListener("click", function () {
+        const type = passwordInput.getAttribute("type");
+        if (type === "password") {
+          passwordInput.setAttribute("type", "text");
+          toggleBtn.textContent = "Hide";
+        } else {
+          passwordInput.setAttribute("type", "password");
+          toggleBtn.textContent = "Show";
+        }
+      });
+    </script>
+  </body>
+</html>

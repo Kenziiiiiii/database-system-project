@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="payment_style.css" />
+    <title>Payment</title>
+  </head>
+  <body>
+    <div class="hotel-logo">
+      <img src="/photos/Black and Gold Elegant Hotel Logo.jpg" alt="logo" />
+    </div>
+    <form
+          method="POST"
+          action="process-payment.php"
+          onsubmit="return
+        validateForm()"
+        >
+    <div class="payment-container">
+      <h2>Payment <span>Method</span></h2>
+      
+          <label>Nights : <span class="required">*</span> </label>
+          <input
+            type="number"
+            name="num-of-nights"
+            id="num-of-nights"
+            placeholder="***"
+          />
+
+          <label>Check in : <span class="required">*</span> </label>
+          <input
+            type="date"
+            name="date"
+            id="date"
+            placeholder="****"
+          />
+
+          <label>Check out : <span class="required">*</span> </label>
+          <input
+            type="date"
+            name="date"
+            id="date"
+            placeholder="****"
+          />
+
+          <label>Phone : <span class="required">*</span> </label>
+          <input
+            type="number"
+            name="number"
+            id="number"
+            placeholder="***********"
+          />
+
+          <p class="card-type">Credit Card</p>
+      <div class="card-logos">
+        <img src="/photos/visa (1).jpeg" alt="visa" />
+        <img src="/photos/visa (2).jpeg" alt="mastercard" />
+        <img src="/photos/visa (3).jpeg" alt="elo" />
+        <img src="/photos/visa (4).jpeg" alt="pay" />
+      </div>
+      <div class="form-section">
+        <form
+          method="POST"
+          action="process-payment.php"
+          onsubmit="return
+        validateForm()"
+        >
+          
+          <label>Card Number : <span class="required">*</span> </label>
+          <input
+            type="text"
+            name="card_number"
+            id="cardNumber"
+            placeholder="********"
+          />
+
+          <div class="input-row">
+            <div>
+              <label>
+                Expiration (MM/YY) : <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                name="expiration"
+                id="expiration"
+                placeholder="MM / YY"
+              />
+            </div>
+            <div>
+              <label
+                >Card Security Code : <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                name="securityCode"
+                id="securityCode"
+                placeholder="CSC"
+              />
+            </div>
+          </div>
+          <a href="thank.html"></a>
+          <button type="button" id="placeOrderBtn" class="place-order">
+            Place Order
+          </button>
+          </a>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const placeOrderBtn = document.getElementById("placeOrderBtn");
+
+      placeOrderBtn.addEventListener("click", function (event) {
+        event.preventDefault(); // Prevent default button action
+
+        const cardNumber = document
+          .getElementById("cardNumber")
+          .value.replace(/\s/g, ""); // Remove spaces
+        const expiration = document.getElementById("expiration").value.trim();
+        const securityCode = document
+          .getElementById("securityCode")
+          .value.trim();
+        // Validate card number
+        if (cardNumber === "") {
+          alert("Card number is required.");
+          return;
+        } else if (cardNumber.length !== 16 || !/^\d{16}$/.test(cardNumber)) {
+          alert("Card number must be exactly 16 digits.");
+          return;
+        }
+
+        // Validate expiration
+        if (expiration === "") {
+          alert("Expiration date (MM/YY) is required.");
+          return;
+        }
+
+        // Validate security code
+        if (securityCode === "") {
+          alert("Card security code is required.");
+          return;
+        } else if (securityCode.length !== 3 || !/^\d{3}$/.test(securityCode)) {
+          alert("Card security code must be exactly 3 digits.");
+          return;
+        }
+
+        // If all fields are valid, proceed to payment
+        window.location.href = "thank.html";
+      });
+    </script>
+  </body>
+</html>
